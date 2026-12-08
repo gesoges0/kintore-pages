@@ -1,0 +1,190 @@
+/* kintore-memo の public/style.css から、グラフの画面で使うものだけを移したもの */
+:root {
+  --brand: #2f3e5c;
+  --bg: #f2f3f6;
+  --card: #fff;
+  --line: #e3e6eb;
+  --text: #1f2430;
+  --muted: #8a909c;
+  --bar-h: 56px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  overscroll-behavior-y: none;
+}
+
+[hidden] { display: none !important; }
+
+button {
+  cursor: pointer;
+  border: 1px solid #c9ccd1;
+  background: #fff;
+  color: var(--text);
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-family: inherit;
+  touch-action: manipulation;
+}
+button:active { background: #eceef2; }
+button:disabled { color: #b4b8c0; cursor: default; }
+button.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+button.primary:active { background: #3c4f75; }
+
+/* iOS は 16px 未満の入力欄にフォーカスするとズームするので 16px 以上にする */
+input[type="text"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
+  border: 1px solid #c9ccd1;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  min-width: 0;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand); outline-offset: -1px; border-color: transparent; }
+
+/* ---------- 上のバー ---------- */
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: var(--safe-top);
+  background: var(--brand);
+  color: #fff;
+}
+.view-title {
+  height: var(--bar-h);
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+}
+.view-title { margin: 0 auto; padding: 0 16px; font-size: 18px; font-weight: 700; }
+.view-title h1 { margin: 0; font-size: 18px; }
+.updated { margin-left: auto; font-size: 12px; font-weight: normal; opacity: 0.8; white-space: nowrap; }
+
+/* ---------- 画面本体 ---------- */
+.views {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 12px calc(var(--safe-bottom) + 24px);
+}
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.06);
+}
+
+.empty-state { color: #6b7180; padding: 40px 0 24px; text-align: center; }
+.empty-state p { margin: 4px 0; }
+.muted { color: var(--muted); font-size: 14px; }
+.small { font-size: 13px; }
+
+.chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  margin: 0 -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip-btn {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  font-size: 14px;
+  white-space: nowrap;
+  background: #f0f2f5;
+  border-color: transparent;
+}
+.chip-btn.selected { background: var(--brand); color: #fff; font-weight: 700; }
+
+/* ---------- 履歴：グラフ ---------- */
+.graph-periods {
+  position: sticky;
+  top: calc(var(--safe-top) + var(--bar-h));
+  z-index: 10;
+  margin: -6px -12px 4px;
+  padding: 6px 12px;
+  background: var(--bg);
+}
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.kpi { background: var(--card); border-radius: 12px; padding: 10px 12px; box-shadow: 0 1px 2px rgba(20, 30, 50, 0.06); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kpi-label { font-size: 12px; color: var(--muted); }
+.kpi-value { font-size: 18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chart-card h3 { margin: 0; font-size: 16px; }
+.chart-sub { margin: 2px 0 6px; font-size: 12px; color: var(--muted); }
+.chart { position: relative; touch-action: pan-y; }
+.chart svg { display: block; overflow: visible; }
+.chart-axis { font-size: 11px; fill: #8a909c; font-variant-numeric: tabular-nums; }
+.chart-value { font-size: 12px; font-weight: 700; fill: #1f2430; }
+.chart svg rect[tabindex]:focus { outline: none; }
+.chart-tip {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  background: #1f2430;
+  color: #fff;
+  border-radius: 8px;
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.chart-tip strong { font-size: 14px; }
+.chart-tip span { color: #c9ced8; }
+.chart-empty { color: var(--muted); font-size: 14px; text-align: center; padding: 24px 0; margin: 0; }
+.chart-table { margin-top: 6px; font-size: 13px; }
+.chart-table summary { color: var(--brand); cursor: pointer; font-size: 13px; }
+.data-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.data-table th:first-child, .data-table td:first-child { text-align: left; }
+.data-table th { color: var(--muted); font-weight: normal; font-size: 12px; }
+.chart-controls { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 2px; }
+.chart-controls .chips { margin: 0; padding: 0; }
+.hbars { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hbar { display: grid; grid-template-columns: 4em 1fr auto; align-items: center; gap: 8px; font-size: 14px; }
+.hbar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbar-track { height: 14px; }
+.hbar-fill { display: block; height: 100%; background: #2a78d6; border-radius: 0 4px 4px 0; }
+.hbar-value { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: right; }
+#chart-part-volume .hbar-value { min-width: 6.5em; }
+.multiple { margin-top: 10px; }
+.multiple + .multiple { border-top: 1px solid var(--line); padding-top: 8px; }
+.multiple-head { display: flex; align-items: baseline; justify-content: space-between; }
+.multiple-name { font-weight: 700; font-size: 14px; }
+.multiple-total { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* 線が 2 本以上のグラフの凡例 */
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 4px; font-size: 13px; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 14px; height: 3px; border-radius: 2px; }
+.chip-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; box-shadow: 0 0 0 2px #fff; vertical-align: 1px; }
+.legend-swatch.legend-block { width: 10px; height: 10px; border-radius: 2px; }
+.chart-tip .tip-row { display: flex; align-items: center; gap: 6px; color: #fff; }
+.tip-swatch { width: 8px; height: 8px; border-radius: 2px; flex: none; }

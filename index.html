@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2f3e5c" />
+  <title>筋トレのグラフ</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-bar">
+    <div class="view-title">
+      <h1>筋トレのグラフ</h1>
+      <span id="updated" class="updated" hidden></span>
+    </div>
+  </header>
+
+  <main class="views">
+    <div id="empty-data" class="empty-state" hidden>
+      <p>まだデータがありません</p>
+      <p class="muted small">毎日 8:00 に更新されます</p>
+    </div>
+    <div id="graph-view" class="graph-view" hidden>
+      <div id="graph-periods" class="chips graph-periods" role="tablist" aria-label="期間"></div>
+      <div id="graph-kpis" class="kpis"></div>
+      <section class="card chart-card">
+        <h3 id="week-title">週ごとの総ボリューム</h3>
+        <div class="chart-controls">
+          <div id="week-metrics" class="chips" role="tablist" aria-label="指標"></div>
+          <div id="volume-units" class="chips" role="tablist" aria-label="単位"></div>
+        </div>
+        <p id="week-sub" class="chart-sub">重量×回数の合計（kg）</p>
+        <div id="chart-volume" class="chart"></div>
+        <details class="chart-table"><summary>表で見る</summary><div id="table-volume"></div></details>
+      </section>
+      <section class="card chart-card">
+        <h3>毎日のセット数</h3>
+        <div class="chart-controls">
+          <div id="daily-sets-series" class="chips" role="group" aria-label="表示する線"></div>
+        </div>
+        <p id="daily-sets-sub" class="chart-sub"></p>
+        <div id="chart-daily-sets" class="chart"></div>
+        <details class="chart-table"><summary>表で見る</summary><div id="table-daily-sets"></div></details>
+      </section>
+      <section class="card chart-card">
+        <h3>毎日の筋トレ時間</h3>
+        <p id="daily-time-sub" class="chart-sub"></p>
+        <div id="chart-daily-time" class="chart"></div>
+        <details class="chart-table"><summary>表で見る</summary><div id="table-daily-time"></div></details>
+      </section>
+      <section class="card chart-card">
+        <h3>部位ごとの毎日の積み上げ</h3>
+        <div class="chart-controls">
+          <div id="stack-metrics" class="chips" role="tablist" aria-label="指標"></div>
+        </div>
+        <p id="stack-sub" class="chart-sub"></p>
+        <div id="chart-stack" class="chart"></div>
+        <details class="chart-table"><summary>表で見る</summary><div id="table-stack"></div></details>
+      </section>
+      <section class="card chart-card">
+        <h3>部位ごとのセット数</h3>
+        <div id="chart-parts"></div>
+      </section>
+      <section class="card chart-card">
+        <h3>部位ごとの総ボリューム</h3>
+        <p class="chart-sub">重量×回数の合計（kg）</p>
+        <div id="chart-part-volume"></div>
+      </section>
+      <section class="card chart-card">
+        <h3>部位ごとの総ボリュームの推移</h3>
+        <p class="chart-sub">週ごとの重量×回数の合計（kg）。比べやすいよう、目盛りはすべての部位で同じ</p>
+        <div id="chart-part-trend"></div>
+      </section>
+      <section class="card chart-card">
+        <h3>種目の推移</h3>
+        <div class="chart-controls">
+          <select id="graph-ex" aria-label="種目"></select>
+          <div id="graph-metrics" class="chips" role="tablist" aria-label="指標"></div>
+        </div>
+        <p id="trend-sub" class="chart-sub"></p>
+        <div id="chart-trend" class="chart"></div>
+        <details class="chart-table"><summary>表で見る</summary><div id="table-trend"></div></details>
+      </section>
+      <section class="card chart-card">
+        <h3 id="cardio-title">ジョギング</h3>
+        <div class="chart-controls">
+          <select id="cardio-ex" aria-label="有酸素の種目"></select>
+          <div id="cardio-metrics" class="chips" role="tablist" aria-label="指標"></div>
+        </div>
+        <p id="cardio-sub" class="chart-sub"></p>
+        <div id="chart-cardio" class="chart"></div>
+        <details class="chart-table"><summary>表で見る</summary><div id="table-cardio"></div></details>
+      </section>
+    </div>
+  </main>
+
+  <script src="graphs.js"></script>
+</body>
+</html>
